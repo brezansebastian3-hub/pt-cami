@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pentru Carmina ❤️</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { 
+            background: linear-gradient(135deg, #1a0000, #ff4d6d, #ffd6de); 
+            min-height: 100vh; 
+            overflow-x: hidden; 
+            color: white; 
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container { padding: 20px; width: 100%; max-width: 800px; }
+
+        h1 { font-size: 35px; margin-bottom: 20px; text-shadow: 0 0 15px rgba(255, 255, 255, 0.7); }
+
+        .message { 
+            font-size: 18px; 
+            line-height: 1.6; 
+            padding: 25px; 
+            background: rgba(255, 255, 255, 0.12); 
+            border-radius: 25px; 
+            backdrop-filter: blur(12px); 
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hidden { display: none !important; }
+
+        /* Stiluri Timer */
+        .countdown-box {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        .time-unit {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            min-width: 80px;
+        }
+        .time-unit span { display: block; font-size: 30px; font-weight: bold; }
+        .time-unit label { font-size: 12px; text-transform: uppercase; opacity: 0.8; }
+
+        /* Galerie Poze */
+        .gallery { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+            gap: 15px; 
+            margin-top: 30px;
+        }
+        .gallery img { 
+            width: 100%; 
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 20px; 
+            border: 4px solid white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            transition: 0.3s;
+        }
+        .gallery img:hover { transform: scale(1.05); }
+
+        /* Butoane */
+        .btn-wrap { margin-top: 40px; position: relative; min-height: 150px; }
+        button { 
+            border: none; 
+            padding: 18px 40px; 
+            font-size: 20px; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.2s; 
+        }
+        #yesBtn { background: #ff0055; color: white; box-shadow: 0 5px 20px rgba(255, 0, 85, 0.5); position: relative; z-index: 10; }
+        #noBtn { background: white; color: #ff0055; position: absolute; }
+
+        /* Inimioare fundal */
+        .heart { position: fixed; top: -10px; color: #ff4d6d; animation: fall linear forwards; font-size: 25px; z-index: -1; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <!-- PASUL 0: TIMER (Apare doar dacă nu e încă 20 Mai) -->
+    <div id="countdownStep">
+        <h1>Mai ai puțină răbdare, Carmina... ⏳❤️</h1>
+        <div class="message">
+            Surpriza ta se va debloca exact pe data de 20 Mai!
+        </div>
+        <div class="countdown-box">
+            <div class="time-unit"><span id="days">00</span><label>Zile</label></div>
+            <div class="time-unit"><span id="hours">00</span><label>Ore</label></div>
+            <div class="time-unit"><span id="minutes">00</span><label>Min</label></div>
+            <div class="time-unit"><span id="seconds">00</span><label>Sec</label></div>
+        </div>
+    </div>
+    
+    <!-- PASUL 1: ÎNTREBAREA (Ascunsă la început) -->
+    <div id="step1" class="hidden">
+        <h1>Bună, Carmina! ❤️</h1>
+        <div class="message">
+            Am vrut să-ți fac o mică surpriză... dar înainte de asta, trebuie să-mi răspunzi la o întrebare:
+        </div>
+        
+        <h2 style="margin-bottom: 25px;">Mă iubești și tu? 🥺❤️</h2>
+        <div class="btn-wrap">
+            <button id="yesBtn">DA, TE IUBESC! ❤️</button>
+            <button id="noBtn">Nu... 😒</button>
+        </div>
+    </div>
+
+    <!-- PASUL 2: GALERIA (Ascunsă la început) -->
+    <div id="step2" class="hidden">
+        <h1>La mulți ani, iubirea mea! 🎂🌹</h1>
+        
+        <div class="message">
+            <strong>Știam eu! ❤️</strong><br><br>
+            Te iubesc enorm, Carmina! Ești tot ce am mai bun și îți mulțumesc că îmi ești alături.<br><br>
+            <strong>La mulți ani fericiți! ❤️❤️❤️</strong>
+        </div>
+
+        <div class="gallery">
+            <img src="Poza1.png" alt="Noi">
+            <img src="Poza2.png" alt="Tu">
+            <img src="Poza3.png" alt="Iubire">
+            <img src="Poza4.jpeg" alt="Amintiri">
+            <img src="Poza5.jpeg" alt="Zâmbet">
+            <img src="Poza6.jpeg" alt="Mereu">
+        </div>
+
+        <h2 style="margin-top: 40px; text-shadow: 0 0 10px white;">Ești viața mea! ♾️❤️</h2>
+    </div>
+
+</div>
+
+<script>
+    const countdownStep = document.getElementById("countdownStep");
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    
+    let scaleLevel = 1;
+    let heartIntervalTime = 400;
+    let heartTimer = setInterval(createHeart, heartIntervalTime);
+
+    // ---- LOGICA TIMER ----
+    const targetDate = new Date("May 20, 2026 00:00:00").getTime();
+
+    function updateCountdown() {
+        const now = new Date().getTime();
+        const difference = targetDate - now;
+
+        if (difference <= 0) {
+            countdownStep.classList.add("hidden");
+            step1.classList.remove("hidden");
+            clearInterval(countdownInterval);
+            return;
+        }
+
+        const d = Math.floor(difference / (1000 * 60 * 60 * 24));
+        const h = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((difference % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d < 10 ? "0" + d : d;
+        document.getElementById("hours").innerText = h < 10 ? "0" + h : h;
+        document.getElementById("minutes").innerText = m < 10 ? "0" + m : m;
+        document.getElementById("seconds").innerText = s < 10 ? "0" + s : s;
+    }
+
+    const countdownInterval = setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // ---- LOGICA BUTON NU ----
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+        scaleLevel += 0.4;
+        yesBtn.style.transform = `scale(${scaleLevel})`;
+        
+        const x = Math.random() * (window.innerWidth - 150);
+        const y = Math.random() * (window.innerHeight - 100);
+        
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.style.position = "fixed";
+    }
+
+    // ---- LOGICA BUTON DA ----
+    yesBtn.addEventListener("click", () => {
+        step1.classList.add("hidden");
+        step2.classList.remove("hidden");
+        document.body.style.alignItems = "flex-start"; 
+        
+        clearInterval(heartTimer);
+        heartTimer = setInterval(createHeart, 120);
+    });
+
+    // ---- INIMIOARE FUNDAL ----
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        heart.style.opacity = Math.random();
+        document.body.appendChild(heart);
+        setTimeout(() => { heart.remove(); }, 5000);
+    }
+</script>
+
+</body>
+</html>
